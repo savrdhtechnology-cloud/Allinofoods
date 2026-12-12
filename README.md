@@ -17,6 +17,8 @@ npm install
 npm run dev
 ```
 
+Food images live in `public/images/`. Replace a file (same name) to swap in a real photo.
+
 Routes:
 - `/` public website
 - `/crm` CRM dashboard

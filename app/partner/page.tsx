@@ -1,4 +1,5 @@
 "use client";
+import {AnimatedText} from "@/components/fx";
 
 import {motion} from "framer-motion";
 import {
@@ -64,12 +65,11 @@ const benefits=[
 ];
 
 export default function Partner(){
-  return <PageShell
-    eyebrow="Become an Allino Partner"
+  return <PageShell image="/images/butter-masala.jpg" eyebrow="Become an Allino Partner"
     title="Turn your cooking talent into income."
     description="If you cook great food, Allino can help bring your dishes to real customers. Join as a restaurant, home kitchen, home chef or local food maker and grow your earning opportunity."
   >
-    <MotionSection className="px-5 pb-8">
+    <MotionSection className="px-5 pb-8 pt-10">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.05fr_.95fr]">
         <MotionCard className="relative overflow-hidden rounded-[2.35rem] bg-gradient-to-br from-[#0B3D2E] via-[#0d4b38] to-[#123f31] p-8 text-white shadow-[0_30px_90px_rgba(11,61,46,.20)] md:p-10">
           <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-allino-gold/15 blur-3xl"/>
@@ -78,9 +78,7 @@ export default function Partner(){
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[.18em] text-allino-gold">
               <Sparkles size={15}/> Cook. Earn. Grow.
             </div>
-            <h2 className="mt-6 max-w-2xl text-4xl font-black tracking-tight md:text-5xl">
-              Great food made at home deserves real customers.
-            </h2>
+            <AnimatedText as="h2" className="mt-6 max-w-2xl text-4xl font-black tracking-tight md:text-5xl" text="Great food made at home deserves real customers."/>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/72">
               A talented home cook should not need a large restaurant to start earning. Allino is designed to help local cooks, home chefs and small kitchens present their food professionally and reach nearby customers.
             </p>
@@ -123,7 +121,7 @@ export default function Partner(){
 
         <MotionCard className="motion-form-card rounded-[2.35rem] border border-allino-green/10 bg-white p-8 shadow-card md:p-10">
           <p className="font-bold uppercase tracking-[.18em] text-allino-gold">Start Your Journey</p>
-          <h2 className="mt-3 text-3xl font-black">Register your interest</h2>
+          <AnimatedText as="h2" className="mt-3 text-3xl font-black" text="Register your interest"/>
           <p className="mt-3 leading-7 text-slate-600">
             Tell us what you cook. Our team can review your partner interest and guide you through the next onboarding steps.
           </p>
@@ -161,7 +159,7 @@ export default function Partner(){
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Who Can Join</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">A platform for local food talent.</h2>
+          <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="A platform for local food talent."/>
           <p className="mt-4 leading-8 text-slate-600">
             Allino is being built for established restaurants as well as talented local cooks who want to reach customers in a more professional way.
           </p>
@@ -185,7 +183,7 @@ export default function Partner(){
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
         <div>
           <p className="font-bold uppercase tracking-[.2em] text-allino-gold">How Allino Helps</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">From your kitchen to the customer.</h2>
+          <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="From your kitchen to the customer."/>
           <p className="mt-5 max-w-2xl leading-8 text-slate-600">
             Your focus is making great food. Allino helps create the digital journey around discovery, ordering and delivery coordination so your dishes can reach customers more professionally.
           </p>
@@ -224,7 +222,7 @@ export default function Partner(){
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Partner Benefits</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Start small. Build your local food identity.</h2>
+          <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="Start small. Build your local food identity."/>
           <p className="mx-auto mt-4 max-w-3xl leading-8 text-slate-600">
             The partner experience is designed to make local food talent more visible, more professional and easier for customers to discover.
           </p>
@@ -254,7 +252,7 @@ export default function Partner(){
               <HeartHandshake size={24}/>
               <span className="text-xs font-black uppercase tracking-[.18em]">Partner With Allino</span>
             </div>
-            <h2 className="mt-4 text-4xl font-black tracking-tight md:text-5xl">If you can cook great food, there may be a customer waiting for it.</h2>
+            <AnimatedText as="h2" className="mt-4 text-4xl font-black tracking-tight md:text-5xl" text="If you can cook great food, there may be a customer waiting for it."/>
             <p className="mt-4 max-w-2xl leading-8 text-white/65">
               Share your cooking talent, tell us your best dishes and begin your journey toward becoming an Allino food partner.
             </p>

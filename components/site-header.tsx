@@ -1,29 +1,44 @@
 "use client";
 import Link from "next/link";
-import {motion} from "framer-motion";
-import {ChefHat,ShoppingBag} from "lucide-react";
+import {usePathname} from "next/navigation";
+import {AnimatePresence,motion,useMotionValueEvent,useScroll} from "framer-motion";
+import {ChefHat,Menu,ShoppingBag,X} from "lucide-react";
+import {useState} from "react";
+
+const links=[["Explore Food","/menu"],["Restaurants","/restaurants"],["Home Chefs","/home-chefs"],["How It Works","/how-it-works"],["Sell With Allino","/partner"],["About","/about"],["Contact","/contact"]];
 
 export default function SiteHeader(){
-  return <motion.header initial={{y:-20,opacity:0}} animate={{y:0,opacity:1}} className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-    <div className="glass mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3 shadow-card">
-      <Link href="/" className="flex items-center gap-3 font-black tracking-tight text-allino-green">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-allino-green text-white shadow-lg"><ChefHat size={21}/></span>
-        <span className="hidden sm:inline">ALLINO FOODS <b className="text-allino-gold">& RESTAURANTS</b></span>
+  const path=usePathname();
+  const [open,setOpen]=useState(false);
+  const [compact,setCompact]=useState(false);
+  const {scrollY}=useScroll();
+  useMotionValueEvent(scrollY,"change",v=>setCompact(v>40));
+
+  return <motion.header initial={{y:-80,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.7,ease:[.22,1,.36,1]}} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+    <div className={"mx-auto flex max-w-[1328px] items-center justify-between rounded-full border border-white/70 bg-[#FBF7EC]/95 px-4 backdrop-blur transition-all duration-300 md:px-7 "+(compact?"py-1.5 shadow-[0_14px_40px_rgba(0,0,0,.22)]":"py-2.5 shadow-card")}>
+      <Link href="/" className="flex items-center gap-3 font-extrabold tracking-tight text-allino-green">
+        <motion.span whileHover={{rotate:-12,scale:1.08}} className="grid h-10 w-10 place-items-center rounded-xl bg-allino-green text-white"><ChefHat size={21}/></motion.span>
+        <span className="hidden text-[17px] sm:inline">ALLINO FOODS <b className="text-[#B98A2E]">& RESTAURANTS</b></span>
         <span className="sm:hidden">ALLINO</span>
       </Link>
-      <nav className="hidden items-center gap-5 text-sm font-semibold xl:flex">
-        <Link href="/menu">Explore Food</Link>
-        <Link href="/restaurants">Restaurants</Link>
-        <Link href="/home-chefs">Home Chefs</Link>
-        <Link href="/how-it-works">How It Works</Link>
-        <Link href="/partner">Sell With Allino</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
+      <nav className="hidden items-center gap-4 whitespace-nowrap text-[13px] font-semibold text-allino-ink xl:flex 2xl:gap-7">
+        {links.map(([label,href])=><Link key={href} href={href} aria-current={path===href?"page":undefined} className="group relative py-2">
+          {label}
+          <span className={"absolute inset-x-0 bottom-0 h-0.5 origin-left rounded-full bg-[#D6A84B] transition-transform duration-300 group-hover:scale-x-100 "+(path===href?"scale-x-100":"scale-x-0")}/>
+        </Link>)}
       </nav>
       <div className="flex items-center gap-2">
-        <Link href="/login" className="rounded-xl px-3 py-2 text-sm font-semibold text-allino-green hover:bg-green-50">Login</Link>
-        <Link href="/customer" className="hidden rounded-xl bg-allino-green px-4 py-2 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 sm:flex items-center gap-2"><ShoppingBag size={16}/> Order</Link>
+        <Link href="/login" className="rounded-full px-3 py-2 text-sm font-semibold text-allino-green hover:bg-green-50">Login</Link>
+        <Link href="/dishes" className="shine flex items-center gap-2 rounded-xl bg-allino-green px-4 py-2.5 text-sm font-bold text-white sm:px-6"><ShoppingBag size={16}/> Order</Link>
+        <button onClick={()=>setOpen(!open)} aria-expanded={open} aria-label="Menu" className="grid h-10 w-10 place-items-center rounded-xl text-allino-green xl:hidden">{open?<X size={22}/>:<Menu size={22}/>}</button>
       </div>
     </div>
-  </motion.header>
+    <AnimatePresence>
+      {open && <motion.nav initial={{opacity:0,y:-12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}} className="mx-auto mt-2 max-w-[1328px] rounded-3xl bg-[#FBF7EC] p-3 shadow-card xl:hidden">
+        {links.map(([label,href],i)=><motion.div key={href} initial={{opacity:0,x:-16}} animate={{opacity:1,x:0}} transition={{delay:i*.04}}>
+          <Link href={href} onClick={()=>setOpen(false)} className="block rounded-2xl px-4 py-3 font-semibold text-allino-green hover:bg-green-50">{label}</Link>
+        </motion.div>)}
+      </motion.nav>}
+    </AnimatePresence>
+  </motion.header>;
 }
