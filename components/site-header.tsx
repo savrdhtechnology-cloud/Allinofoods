@@ -1,29 +1,6 @@
 "use client";
 import Link from "next/link";
-import {motion} from "framer-motion";
-import {ChefHat,ShoppingBag} from "lucide-react";
-
-export default function SiteHeader(){
-  return <motion.header initial={{y:-20,opacity:0}} animate={{y:0,opacity:1}} className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-    <div className="glass mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3 shadow-card">
-      <Link href="/" className="flex items-center gap-3 font-black tracking-tight text-allino-green">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-allino-green text-white shadow-lg"><ChefHat size={21}/></span>
-        <span className="hidden sm:inline">ALLINO FOODS <b className="text-allino-gold">& RESTAURANTS</b></span>
-        <span className="sm:hidden">ALLINO</span>
-      </Link>
-      <nav className="hidden items-center gap-5 text-sm font-semibold xl:flex">
-        <Link href="/menu">Explore Food</Link>
-        <Link href="/restaurants">Restaurants</Link>
-        <Link href="/home-chefs">Home Chefs</Link>
-        <Link href="/how-it-works">How It Works</Link>
-        <Link href="/partner">Sell With Allino</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
-      </nav>
-      <div className="flex items-center gap-2">
-        <Link href="/login" className="rounded-xl px-3 py-2 text-sm font-semibold text-allino-green hover:bg-green-50">Login</Link>
-        <Link href="/customer" className="hidden rounded-xl bg-allino-green px-4 py-2 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 sm:flex items-center gap-2"><ShoppingBag size={16}/> Order</Link>
-      </div>
-    </div>
-  </motion.header>
-}
+import {useState} from "react";
+import {ChefHat,ShoppingBag,Menu,X} from "lucide-react";
+const links=[["Explore Food","/menu"],["Restaurants","/restaurants"],["Home Chefs","/home-chefs"],["How It Works","/how-it-works"],["Sell With Allino","/partner"],["About","/about"],["Contact","/contact"]];
+export default function SiteHeader(){const [open,setOpen]=useState(false);return <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3"><div className="mx-auto max-w-7xl rounded-2xl border border-[#e7e0d2] bg-[#faf7ee] px-4 py-3 text-[#0b3d2e] shadow-lg"><div className="flex items-center justify-between gap-3"><Link href="/" className="flex items-center gap-2 font-black"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0b3d2e] text-white"><ChefHat size={22}/></span><span>ALLINO<span className="hidden 2xl:inline"> FOODS <b className="text-[#926722]">& RESTAURANTS</b></span></span></Link><nav className="hidden items-center gap-4 text-sm font-semibold xl:flex">{links.map(([label,href])=><Link key={href} href={href} className="hover:text-[#926722]">{label}</Link>)}</nav><div className="flex items-center gap-2"><Link href="/login" className="px-2 py-2 text-sm font-bold">Login</Link><Link href="/customer" className="flex items-center gap-2 rounded-xl bg-[#0b3d2e] px-3 py-2 text-sm font-bold text-white"><ShoppingBag size={16}/> Order</Link><button aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(!open)} className="rounded-xl p-2 xl:hidden">{open?<X/>:<Menu/>}</button></div></div>{open&&<nav className="mt-3 grid gap-1 border-t border-[#e7e0d2] pt-3 xl:hidden">{links.map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-white">{label}</Link>)}</nav>}</div></header>}
