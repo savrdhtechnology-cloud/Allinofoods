@@ -16,7 +16,7 @@ const trust=[[Leaf,"Verified Kitchens"],[Zap,"Fast Local Delivery"],[ShieldCheck
 const ease=[.22,1,.36,1] as const;
 
 function Line({children,delay,className=""}:{children:string;delay:number;className?:string}){
-  return <span className="block whitespace-nowrap">
+  return <span className="block sm:whitespace-nowrap">
     {children.split(" ").map((w,i)=><span key={i} className="inline-block overflow-hidden pb-[.12em] -mb-[.12em] pr-[.22em] align-bottom">
       <motion.span className={"inline-block "+className} initial={{y:"115%",rotate:6}} animate={{y:"0%",rotate:0}} transition={{duration:.9,ease,delay:delay+i*.09}}>{w}</motion.span>
     </span>)}
@@ -47,28 +47,28 @@ export default function Hero(){
     router.push("/dishes?"+new URLSearchParams({location:String(data.get("location")),q:String(data.get("q"))}));
   };
 
-  return <section ref={ref} className="hero-dark relative overflow-hidden px-4 pb-10 pt-28 text-white md:px-8">
+  return <section ref={ref} className="hero-dark relative overflow-hidden px-4 pb-7 pt-20 text-white sm:pb-10 sm:pt-28 md:px-8">
     <motion.div aria-hidden style={{y:bgY}} className="absolute inset-y-0 left-[22%] hidden w-[36%] lg:block">
       <img src="/images/hero-herbs.jpg" alt="" className="h-full w-full object-cover opacity-50 [mask-image:radial-gradient(closest-side,black_35%,transparent)]"/>
     </motion.div>
 
-    <div className="relative mx-auto grid max-w-[1300px] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)]">
-      <motion.div style={{y:textY}} className="relative z-10">
-        <motion.p initial={{opacity:0,letterSpacing:".6em"}} animate={{opacity:1,letterSpacing:".3em"}} transition={{duration:1.1,ease}} className="text-xs font-bold uppercase">
+    <div className="relative mx-auto grid max-w-[1300px] items-center gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)]">
+      <motion.div style={{y:textY}} className="relative z-10 max-lg:!transform-none">
+        <motion.p initial={{opacity:0,letterSpacing:".6em"}} animate={{opacity:1,letterSpacing:".3em"}} transition={{duration:1.1,ease}} className="text-[10px] font-bold uppercase sm:text-xs">
           <span aria-hidden className="mr-2 text-[#E9B85A]">❧</span>Fresh food, closer to you
         </motion.p>
-        <h1 aria-label="Fresh Food. Local Kitchens. One Platform." className="mt-4 text-[clamp(2.7rem,5.1vw,4.6rem)] leading-[.98]">
+        <h1 aria-label="Fresh Food. Local Kitchens. One Platform." className="mt-2 text-[clamp(1.85rem,8.5vw,2.85rem)] sm:mt-4 sm:text-[clamp(2.7rem,5.1vw,4.6rem)] leading-[.98]">
           <span aria-hidden>
             <Line delay={.15}>Fresh Food.</Line>
-            <Line delay={.4} className="gold-shimmer italic pr-1">Local Kitchens.</Line>
+            <Line delay={.4} className="hero-gold gold-shimmer italic pr-1">Local Kitchens.</Line>
             <Line delay={.65}>One Platform.</Line>
           </span>
         </h1>
-        <motion.p initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.95,duration:.6}} className="mt-5 max-w-md leading-7 text-white/85">
+        <motion.p initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.95,duration:.6}} className="mt-3 max-w-md text-sm leading-5 sm:mt-5 sm:text-base sm:leading-7 text-white/85">
           Discover trusted restaurants, talented home chefs and fresh local meals with a warmer, smarter food experience.
         </motion.p>
-        <motion.form onSubmit={search} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:1.1,duration:.6,ease}} className="mt-7 flex flex-col gap-2 rounded-2xl bg-[#FBF7EC] p-2 text-allino-ink shadow-2xl sm:flex-row sm:items-center">
-          <label className="relative flex items-center gap-2 px-2 sm:border-r sm:border-black/10">
+        <motion.form onSubmit={search} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:1.1,duration:.6,ease}} className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1.5 sm:mt-7 sm:flex sm:gap-2 rounded-2xl bg-[#FBF7EC] p-2 text-allino-ink shadow-2xl sm:flex-row sm:items-center">
+          <label className="relative col-span-2 flex items-center gap-2 px-2 max-sm:border-b max-sm:border-black/10 sm:border-r sm:border-black/10">
             <MapPin size={18} className="shrink-0 text-[#B98A2E]"/>
             <select name="location" aria-label="Location" className="w-full appearance-none bg-transparent py-3 pr-6 text-xs font-bold outline-none">
               <option value="Bhopal">Bhopal, MP</option><option value="Raisen">Raisen, MP</option><option value="Sehore">Sehore, MP</option>
@@ -77,11 +77,11 @@ export default function Hero(){
           </label>
           <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-black/[.04] px-3">
             <Search size={17} className="shrink-0"/>
-            <input name="q" aria-label="Search dishes" placeholder="Search for food or dishes..." className="w-full min-w-0 bg-transparent py-3 text-sm outline-none"/>
+            <input name="q" aria-label="Search dishes" placeholder="Search for food or dishes..." className="w-full min-w-0 bg-transparent py-2 text-base sm:py-3 sm:text-sm outline-none"/>
           </label>
-          <motion.button whileHover={{scale:1.04}} whileTap={{scale:.96}} className="shine rounded-xl bg-allino-green px-6 py-3 text-sm font-bold text-white">Find Food</motion.button>
+          <motion.button whileHover={{scale:1.04}} whileTap={{scale:.96}} className="shine rounded-xl bg-allino-green min-h-11 whitespace-nowrap px-3 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold text-white">Find Food</motion.button>
         </motion.form>
-        <motion.ul initial="hidden" animate="show" variants={{show:{transition:{delayChildren:1.35,staggerChildren:.1}}}} className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-semibold">
+        <motion.ul initial="hidden" animate="show" variants={{show:{transition:{delayChildren:1.35,staggerChildren:.1}}}} className="mt-3 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[10px] sm:mt-6 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-3 sm:text-[11px] font-semibold">
           {trust.map(([Icon,label])=><motion.li key={label} variants={{hidden:{opacity:0,y:10},show:{opacity:1,y:0}}} className="flex items-center gap-2">
             <Icon size={18} className="text-[#E9B85A]"/>{label}
           </motion.li>)}
@@ -89,7 +89,7 @@ export default function Hero(){
       </motion.div>
 
       <motion.div initial={{opacity:0,x:60,scale:.96}} animate={{opacity:1,x:0,scale:1}} transition={{duration:1,ease,delay:.25}} className="relative min-w-0" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
-        <div className="relative min-h-[440px] overflow-hidden rounded-[2rem] border border-[#E9B85A]/30 bg-[#120D07] shadow-[0_40px_90px_rgba(0,0,0,.45)] md:min-h-[470px]">
+        <div className="relative min-h-[324px] overflow-hidden rounded-[1.5rem] sm:min-h-[440px] sm:rounded-[2rem] border border-[#E9B85A]/30 bg-[#120D07] shadow-[0_40px_90px_rgba(0,0,0,.45)] md:min-h-[470px]">
           <AnimatePresence initial={false}>
             <motion.div key={current.image} initial={{opacity:0,scale:1.12}} animate={{opacity:1,scale:1}} exit={{opacity:0}} transition={{duration:.9,ease}} className="absolute right-0 top-0 h-[74%] w-full sm:w-[76%]">
               <motion.img src={current.image} alt={current.name} animate={reduce?{}:{scale:[1,1.07,1]}} transition={{duration:11,repeat:Infinity,ease:"easeInOut"}} className="h-full w-full object-cover"/>
@@ -100,17 +100,17 @@ export default function Hero(){
             {[0,1,2,3].map(i=><span key={i} className="steam" style={{left:`${i*26}%`,animationDelay:`${i*1.2}s`}}/>)}
           </div>
 
-          <div className="absolute left-6 top-5 space-y-2 text-xs font-bold md:left-8">
+          <div className="absolute left-3 top-3 space-y-2 text-[10px] font-bold sm:left-6 sm:top-5 sm:text-xs md:left-8">
             <span className="flex w-fit items-center gap-2 rounded-full bg-[#0F3A2A] px-4 py-2"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#8FE33F]"/>Live Kitchen</span>
             <motion.span animate={reduce?{}:{y:[0,-6,0]}} transition={{duration:4,repeat:Infinity}} className="flex w-fit items-center gap-2 rounded-full bg-[#FBF7EC] px-4 py-2 text-allino-green"><Leaf size={15}/>Fresh & Local</motion.span>
           </div>
-          <motion.span animate={reduce?{}:{y:[0,8,0],rotate:[-2,2,-2]}} transition={{duration:4.5,repeat:Infinity}} className="absolute right-4 top-6 flex items-center gap-1.5 rounded-xl bg-[#FBF7EC] px-4 py-2 text-xs font-bold text-allino-ink"><Zap size={15} className="text-[#C8922D]"/>{current.time}</motion.span>
+          <motion.span animate={reduce?{}:{y:[0,8,0],rotate:[-2,2,-2]}} transition={{duration:4.5,repeat:Infinity}} className="absolute right-3 top-3 flex sm:right-4 sm:top-6 items-center gap-1.5 rounded-xl bg-[#FBF7EC] px-4 py-2 text-xs font-bold text-allino-ink"><Zap size={15} className="text-[#C8922D]"/>{current.time}</motion.span>
 
           <AnimatePresence mode="wait">
-            <motion.div key={current.name} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}} transition={{duration:.35}} className="absolute bottom-[118px] left-6 right-4 md:left-8">
-              <Link href={current.href} className="font-display block text-4xl leading-[1.02] hover:text-[#F4D58D]">{current.lines[0]}<br/>{current.lines[1]}</Link>
+            <motion.div key={current.name} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}} transition={{duration:.35}} className="absolute bottom-[85px] left-5 right-4 sm:bottom-[118px] sm:left-6 md:left-8">
+              <Link href={current.href} className="font-display block text-[1.75rem] leading-[1.02] sm:text-4xl hover:text-[#F4D58D]">{current.lines[0]}<br/>{current.lines[1]}</Link>
               <p className="mt-2 max-w-[190px] text-xs leading-5 text-white/80">{current.note}</p>
-              <p className="mt-3 flex flex-wrap items-center gap-3 text-xs font-bold">
+              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold sm:mt-3 sm:gap-3 sm:text-xs">
                 <span className="flex items-center gap-1.5"><Star size={15} className="fill-[#E9B85A] text-[#E9B85A]"/>{current.rating} Rating</span>
                 <span className="flex items-center gap-1.5 border-l border-white/20 pl-3"><Clock3 size={14}/>{current.time}</span>
                 <span className="border-l border-white/20 pl-3 text-lg text-[#F4C464]">₹{current.price}</span>
@@ -119,10 +119,10 @@ export default function Hero(){
           </AnimatePresence>
 
           <div className="absolute inset-x-3 bottom-3 grid grid-cols-4 gap-2 md:inset-x-6 md:gap-3">
-            {slides.slice(1).map((s,i)=><motion.button key={s.name} whileHover={{y:-6}} onClick={()=>setIndex(i+1)} aria-pressed={index===i+1} className={"relative h-24 overflow-hidden rounded-xl border-2 text-left "+(index===i+1?"border-[#E9B85A]":"border-white/15")}>
+            {slides.slice(1).map((s,i)=><motion.button key={s.name} whileHover={{y:-6}} onClick={()=>setIndex(i+1)} aria-pressed={index===i+1} className={"relative h-[62px] overflow-hidden sm:h-24 rounded-xl border-2 text-left "+(index===i+1?"border-[#E9B85A]":"border-white/15")}>
               <img src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover"/>
               <span className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"/>
-              <span className="absolute bottom-2 left-2 right-1 text-[10px] font-bold leading-tight md:text-xs">{s.name}</span>
+              <span className="absolute bottom-1 left-1 right-1 text-[10px] sm:bottom-2 sm:left-2 font-bold leading-tight md:text-xs">{s.name}</span>
             </motion.button>)}
           </div>
         </div>

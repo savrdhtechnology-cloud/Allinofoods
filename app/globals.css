@@ -5,6 +5,7 @@
 :root{--green:#0B3D2E;--lime:#95C11F;--gold:#D6A84B;--cream:#FFF8E8;--ink:#071712}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+:root{color-scheme:only light}
 body{margin:0;background:#F8F3E7;color:#10251e;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
 ::selection{background:rgba(149,193,31,.28)}
 .glass{background:rgba(255,255,255,.76);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.65)}
@@ -161,6 +162,7 @@ h1,h2,.font-display{font-family:"DM Serif Display",Georgia,serif;font-weight:400
 .steam{position:absolute;bottom:0;width:42px;height:130px;border-radius:999px;background:radial-gradient(closest-side,rgba(255,255,255,.34),transparent);filter:blur(10px);opacity:0;animation:steam 5s ease-in-out infinite;pointer-events:none}
 @keyframes steam{0%{transform:translate(0,30px) scale(.6);opacity:0}35%{opacity:.65}100%{transform:translate(18px,-110px) scale(1.7);opacity:0}}
 
+@media (max-width:639px){.hero-gold{background:none;color:#EDC56D;animation:none}}
 .shine{position:relative;overflow:hidden}
 .shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .6s ease}
 .shine:hover::after{left:130%}

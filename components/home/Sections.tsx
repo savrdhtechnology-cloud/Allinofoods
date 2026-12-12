@@ -23,7 +23,7 @@ const kitchens=[
 ];
 
 function ViewAll({href,label}:{href:string;label:string}){
-  return <Link href={href} className="group flex items-center gap-2 text-sm font-bold text-allino-green">{label}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1.5"/></Link>;
+  return <Link href={href} className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-allino-green">{label}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1.5"/></Link>;
 }
 
 function Marquee(){
@@ -40,7 +40,7 @@ export default function HomeSections(){
   return <>
     <Marquee/>
 
-    <section className={wrap+" grid items-center gap-8 py-12 lg:grid-cols-[230px_1fr]"}>
+    <section className={wrap+" grid items-center gap-4 py-8 sm:gap-8 sm:py-12 lg:grid-cols-[230px_1fr]"}>
       <div>
         <FadeUp><p className={eyebrow}>Explore by cuisine</p></FadeUp>
         <AnimatedText text="Find Your Next Meal" className="mt-2 text-4xl leading-none text-allino-green md:text-5xl"/>
@@ -59,10 +59,10 @@ export default function HomeSections(){
     </section>
 
     <section className={wrap+" pb-12"}>
-      <div className="mb-5 flex items-end justify-between gap-4">
+      <div className="mb-4 flex items-end justify-between gap-2 sm:mb-5 sm:gap-4">
         <div>
           <FadeUp><p className={eyebrow}>Featured dishes</p></FadeUp>
-          <AnimatedText text="Handpicked Favourites" className="mt-1 text-3xl md:text-4xl"/>
+          <AnimatedText text="Handpicked Favourites" className="mt-1 text-2xl sm:text-3xl md:text-4xl"/>
         </div>
         <ViewAll href="/dishes" label="View All"/>
       </div>
@@ -91,10 +91,10 @@ export default function HomeSections(){
     </section>
 
     <section className={wrap+" pb-12"}>
-      <div className="mb-5 flex items-end justify-between gap-4">
+      <div className="mb-4 flex items-end justify-between gap-2 sm:mb-5 sm:gap-4">
         <div>
           <FadeUp><p className={eyebrow}>Popular kitchens near you</p></FadeUp>
-          <AnimatedText text="Trusted Local Kitchens" className="mt-1 text-3xl md:text-4xl"/>
+          <AnimatedText text="Trusted Local Kitchens" className="mt-1 text-2xl sm:text-3xl md:text-4xl"/>
         </div>
         <ViewAll href="/restaurants" label="View All Kitchens"/>
       </div>
