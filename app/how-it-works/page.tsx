@@ -1,4 +1,5 @@
 "use client";
+import {AnimatedText} from "@/components/fx";
 
 import Link from "next/link";
 import {motion} from "framer-motion";
@@ -114,12 +115,11 @@ const servicePoints = [
 
 export default function HowItWorksPage() {
   return (
-    <PageShell
-      eyebrow="How It Works"
+    <PageShell image="/images/veg-biryani.jpg" eyebrow="How It Works"
       title="From a home kitchen to your customer’s table."
       description="ALLINO FOODS & RESTAURANTS is designed to help restaurants and home chefs deliver food professionally — from order placement to preparation, packing and final delivery."
     >
-      <MotionSection className="px-5 pb-8">
+      <MotionSection className="px-5 pb-8 pt-10">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.25rem] bg-gradient-to-r from-[#0c4a37] via-[#0B3D2E] to-[#14533f] p-8 text-white shadow-[0_24px_80px_rgba(11,61,46,.18)] md:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr]">
             <div>
@@ -195,7 +195,7 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Food Journey</p>
-            <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">How food reaches the customer through Allino.</h2>
+            <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="How food reaches the customer through Allino."/>
             <p className="mt-4 leading-8 text-slate-600">
               The process below shows how a food order moves professionally from the digital platform to the kitchen, then into delivery and finally to the customer.
             </p>
@@ -247,7 +247,7 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Who This Helps</p>
-            <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Built for every side of the food journey.</h2>
+            <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="Built for every side of the food journey."/>
             <p className="mt-4 leading-8 text-slate-600">
               Allino is not only for customers. It is also designed to help restaurants and home chefs operate with more clarity and reach.
             </p>
@@ -271,7 +271,7 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Platform Strength</p>
-            <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Professional, simple and customer-focused.</h2>
+            <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="Professional, simple and customer-focused."/>
             <p className="mt-4 leading-8 text-slate-600">
               Allino combines food discovery, kitchen flow and delivery clarity in one structured platform experience.
             </p>
@@ -294,7 +294,7 @@ export default function HowItWorksPage() {
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Start With Allino</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Ready to explore or sell with Allino?</h2>
+              <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="Ready to explore or sell with Allino?"/>
               <p className="mt-4 max-w-2xl leading-8 text-slate-600">
                 Whether you are a customer looking for fresh local food or a restaurant or home chef ready to grow, Allino is built to support the entire journey.
               </p>

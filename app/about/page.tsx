@@ -1,4 +1,5 @@
 "use client";
+import {AnimatedText} from "@/components/fx";
 
 import Link from "next/link";
 import {motion} from "framer-motion";
@@ -39,8 +40,7 @@ const values=[
 ];
 
 export default function About(){
-  return <PageShell
-    eyebrow="About Allino"
+  return <PageShell image="/images/north-indian.jpg" eyebrow="About Allino"
     title="Food Technology, Powered by Local Trust."
     description="ALLINO FOODS & RESTAURANTS is building a smarter and more human food ecosystem where customers, restaurants and home chefs can grow together."
   >
@@ -69,7 +69,7 @@ export default function About(){
                 👩‍💼
               </motion.div>
               <div>
-                <h2 className="text-4xl font-black">Seema Choudhary</h2>
+                <AnimatedText as="h2" className="text-4xl font-black" text="Seema Choudhary"/>
                 <p className="mt-1 text-sm font-semibold text-white/60">Owner, ALLINO FOODS & RESTAURANTS</p>
               </div>
             </div>
@@ -105,7 +105,7 @@ export default function About(){
 
         <MotionCard className="rounded-[2.25rem] border border-allino-green/10 bg-white p-8 shadow-card md:p-10">
           <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Our Direction</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight text-allino-ink">A better food ecosystem for local growth.</h2>
+          <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight text-allino-ink" text="A better food ecosystem for local growth."/>
 
           <div className="mt-9 grid gap-5">
             <motion.div whileHover={{x:4}} transition={{type:"spring",stiffness:260,damping:22}} className="rounded-2xl bg-[#f3f8ef] p-6">
@@ -152,14 +152,14 @@ export default function About(){
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Mission in Action</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">What Allino is being built to do.</h2>
+          <AnimatedText as="h2" className="mt-3 text-4xl font-black tracking-tight md:text-5xl" text="What Allino is being built to do."/>
           <p className="mt-4 leading-8 text-slate-600">The goal is not simply to list food online. It is to make local food businesses easier to discover, easier to operate and easier to trust.</p>
         </div>
 
         <MotionGrid className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {missionCards.map(({icon:Icon,title,text})=>
             <MotionCard key={title} className="motion-food-card rounded-[1.75rem] border border-allino-green/5 bg-white p-7 shadow-card">
-              <div className="grid h-13 w-13 place-items-center rounded-2xl bg-green-50 text-allino-green">
+              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-allino-green">
                 <Icon size={24}/>
               </div>
               <h3 className="mt-6 text-xl font-black">{title}</h3>
@@ -174,7 +174,7 @@ export default function About(){
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Why Allino Exists</p>
-          <h2 className="mt-3 text-4xl font-black md:text-5xl">Bridging local talent and digital reach.</h2>
+          <AnimatedText as="h2" className="mt-3 text-4xl font-black md:text-5xl" text="Bridging local talent and digital reach."/>
           <p className="mt-5 max-w-2xl leading-8 text-slate-600">
             Many local kitchens and home chefs have strong food and loyal customers, but limited digital visibility, operational tools and growth support. Allino is designed to bridge that gap while keeping the customer experience simple and trustworthy.
           </p>
@@ -201,7 +201,7 @@ export default function About(){
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
           <div>
             <p className="font-bold uppercase tracking-[.2em] text-allino-gold">Our Core Values</p>
-            <h2 className="mt-3 text-4xl font-black">Fresh + Local + Trusted</h2>
+            <AnimatedText as="h2" className="mt-3 text-4xl font-black" text="Fresh + Local + Trusted"/>
           </div>
           <MotionGrid className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {values.map(([name,text])=>
@@ -227,7 +227,7 @@ export default function About(){
           <HeartHandshake size={28}/>
         </motion.div>
         <p className="mt-6 font-bold uppercase tracking-[.2em] text-allino-gold">Grow With Us</p>
-        <h2 className="mt-3 text-4xl font-black md:text-5xl">Join the Allino Journey.</h2>
+        <AnimatedText as="h2" className="mt-3 text-4xl font-black md:text-5xl" text="Join the Allino Journey."/>
         <p className="mx-auto mt-4 max-w-2xl leading-8 text-slate-600">Whether you are looking for fresh local food or building a restaurant or home kitchen, Allino is being designed to grow with you.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link href="/menu"><MotionButton className="rounded-xl bg-white px-6 py-3 font-black text-allino-green shadow-sm">Explore Food</MotionButton></Link>

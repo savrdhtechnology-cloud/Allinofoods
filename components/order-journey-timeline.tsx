@@ -67,7 +67,7 @@ export default function OrderJourneyTimeline(){
                 <motion.div
                   animate={reduce?{}:{y:[0,-5]}}
                   transition={{duration:2.5,repeat:Infinity,repeatType:"mirror",ease:"easeInOut",delay:i*.18}}
-                  className="relative mx-auto grid h-13 w-13 place-items-center rounded-2xl border border-white bg-white shadow-[0_12px_32px_rgba(11,61,46,.14)] md:h-16 md:w-16"
+                  className="relative mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-white bg-white shadow-[0_12px_32px_rgba(11,61,46,.14)] md:h-16 md:w-16"
                 >
                   <div className="absolute inset-1 rounded-xl bg-gradient-to-br from-green-50 to-amber-50"/>
                   <Icon className="relative z-10 text-allino-green" size={24}/>

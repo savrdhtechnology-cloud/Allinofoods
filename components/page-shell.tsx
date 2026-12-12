@@ -1,21 +1,28 @@
 "use client";
-import {motion} from "framer-motion";
+import {useRef} from "react";
+import {motion,useReducedMotion,useScroll,useTransform} from "framer-motion";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-import {FloatingOrb} from "@/components/motion-ui";
+import {AnimatedText} from "@/components/fx";
 
-export default function PageShell({eyebrow,title,description,children}:{eyebrow:string;title:string;description:string;children:React.ReactNode}){
- return <main className="min-h-screen allino-surface-light text-allino-ink"><SiteHeader/>
-  <section className="living-section mesh relative overflow-hidden px-5 pb-16 pt-36">
-    <FloatingOrb className="absolute left-[5%] top-20 h-40 w-40 rounded-full bg-allino-lime/20 blur-3xl"/>
-    <FloatingOrb delay={2} className="absolute right-[8%] top-24 h-52 w-52 rounded-full bg-allino-gold/20 blur-3xl"/>
-    <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.55,ease:"easeOut"}} className="page-hero-accent relative z-10 mx-auto max-w-7xl">
-      <motion.p initial={{opacity:0,x:-14}} animate={{opacity:1,x:0}} transition={{type:"spring",stiffness:120,damping:20,delay:.05}} className="font-bold uppercase tracking-[.2em] text-allino-gold">{eyebrow}</motion.p>
-      <motion.h1 initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{type:"spring",stiffness:105,damping:19,delay:.1}} className="mt-3 max-w-4xl text-5xl font-black tracking-[-.04em] md:text-7xl">{title}</motion.h1>
-      <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{type:"spring",stiffness:100,damping:20,delay:.16}} className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">{description}</motion.p>
-    </motion.div>
-  </section>
-  {children}
-  <SiteFooter/>
- </main>
+export default function PageShell({eyebrow,title,description,image="/images/hero-biryani.jpg",children}:{eyebrow:string;title:string;description:string;image?:string;children:React.ReactNode}){
+  const ref=useRef<HTMLElement>(null);
+  const reduce=useReducedMotion();
+  const {scrollYProgress}=useScroll({target:ref,offset:["start start","end start"]});
+  const y=useTransform(scrollYProgress,[0,1],[0,reduce?0:120]);
+
+  return <main className="min-h-screen overflow-x-clip bg-[#F8F3E7] text-allino-ink"><SiteHeader/>
+    <section ref={ref} className="hero-dark relative overflow-hidden px-5 pb-20 pt-36 text-white">
+      <motion.div aria-hidden style={{y}} className="absolute inset-y-0 right-0 w-full opacity-30 md:w-[58%] md:opacity-100">
+        <motion.img src={image} alt="" initial={{scale:1.25,opacity:0}} animate={{scale:1,opacity:1}} transition={{duration:1.4,ease:[.22,1,.36,1]}} className="h-full w-full object-cover [mask-image:linear-gradient(90deg,transparent,black_60%)]"/>
+      </motion.div>
+      <div className="relative mx-auto max-w-7xl">
+        <motion.p initial={{opacity:0,x:-24}} animate={{opacity:1,x:0}} transition={{duration:.6}} className="text-xs font-extrabold uppercase tracking-[.25em] text-[#E9B85A]">{eyebrow}</motion.p>
+        <AnimatedText as="h1" text={title} delay={.15} className="mt-4 max-w-3xl text-5xl leading-[1.05] md:text-6xl"/>
+        <motion.p initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.6,duration:.6}} className="mt-6 max-w-xl text-lg leading-8 text-white/80">{description}</motion.p>
+      </div>
+    </section>
+    {children}
+    <SiteFooter/>
+  </main>;
 }

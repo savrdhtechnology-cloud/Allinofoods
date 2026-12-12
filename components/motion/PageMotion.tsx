@@ -9,7 +9,7 @@ export function MotionSection({children,className=""}:{children:ReactNode;classN
     className={className}
     initial={reduce?false:{opacity:0,y:22}}
     whileInView={reduce?{}:{opacity:1,y:0}}
-    viewport={{once:true,amount:.12}}
+    viewport={{once:true,amount:.05}}
     transition={{type:"spring",stiffness:105,damping:20,mass:.8}}
   >{children}</motion.section>;
 }
@@ -23,7 +23,7 @@ export function MotionGrid({children,className=""}:{children:ReactNode;className
     viewport={{once:true,amount:.1}}
     variants={{
       hidden:{},
-      show:{transition:{staggerChildren:reduce?0:.07,delayChildren:reduce?0:.03}}
+      show:{transition:{staggerChildren:reduce?0:.1,delayChildren:reduce?0:.03}}
     }}
   >{children}</motion.div>;
 }
@@ -33,7 +33,7 @@ export function MotionCard({children,className=""}:{children:ReactNode;className
   return <motion.div
     className={className}
     variants={{
-      hidden:{opacity:0,y:reduce?0:18,scale:reduce?1:.985},
+      hidden:{opacity:0,y:reduce?0:48,scale:reduce?1:.93},
       show:{opacity:1,y:0,scale:1,transition:{type:"spring",stiffness:125,damping:20,mass:.72}}
     }}
     whileHover={reduce?{}:{y:-5,scale:1.01}}

@@ -1,10 +1,12 @@
 "use client";
+import {AnimatedText} from "@/components/fx";
 
 import Link from "next/link";
 import {useParams} from "next/navigation";
 import {ArrowLeft,ChefHat,Clock3,EyeOff,MapPin,ShieldCheck,Star,Store,UtensilsCrossed} from "lucide-react";
 import PageShell from "@/components/page-shell";
 import {MotionButton,MotionCard,MotionGrid,MotionSection} from "@/components/motion/PageMotion";
+import {Photo} from "@/components/fx";
 import {getDishBySlug} from "@/lib/dishes";
 
 export default function DishDetailPage(){
@@ -21,14 +23,15 @@ export default function DishDetailPage(){
 
   return <PageShell
     eyebrow="Dish Details"
+    image={dish.image}
     title={dish.dish}
     description={"Prepared by "+dish.maker+" • "+dish.location}
   >
-    <MotionSection className="px-5 pb-10">
+    <MotionSection className="px-5 pb-10 pt-10">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_.9fr]">
         <MotionCard className="overflow-hidden rounded-[2.4rem] border border-allino-green/10 bg-white shadow-card">
-          <div className="relative grid min-h-[420px] place-items-center bg-gradient-to-br from-[#eef8e8] via-[#fff8e8] to-white text-[9rem]">
-            <span className="motion-food-emoji">{dish.emoji}</span>
+          <div className="group relative h-[420px]">
+            <Photo src={dish.image} alt={dish.dish} className="h-full"/>
             <div className="absolute left-5 top-5 flex flex-wrap gap-2">
               <span className="rounded-full bg-white/90 px-3 py-2 text-xs font-black uppercase tracking-[.14em] text-allino-green">{dish.partnerType}</span>
               <span className={"rounded-full px-3 py-2 text-xs font-black uppercase tracking-[.14em] "+(dish.foodType==="Veg"?"bg-green-100 text-green-700":"bg-red-50 text-red-700")}>{dish.foodType}</span>
@@ -108,7 +111,7 @@ export default function DishDetailPage(){
 
     <MotionSection className="px-5 pb-24">
       <div className="mx-auto max-w-7xl rounded-[2rem] bg-[#0B3D2E] p-7 text-white md:p-9">
-        <h2 className="text-3xl font-black">Like this dish?</h2>
+        <AnimatedText as="h2" className="text-3xl font-black" text="Like this dish?"/>
         <p className="mt-3 max-w-2xl text-white/65">Place the order through Allino. The partner's direct contact information remains private.</p>
       </div>
     </MotionSection>
