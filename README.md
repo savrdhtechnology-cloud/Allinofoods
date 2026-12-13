@@ -27,3 +27,15 @@ Routes:
 ## Living background system
 
 The production site uses the reusable `components/background/AnimatedBackground.tsx` system with responsive organic gradients, particles, leaves, parallax, reduced-motion support, and CRM/dark variants.
+
+## Dish requests
+
+Configure `RESEND_API_KEY`, `ALLINO_ORDER_FROM` (a sender on a verified
+Resend domain) and `ALLINO_ORDER_TO` (the Allino fulfilment inbox) before
+deploying the request form. The form returns a reference once Resend accepts
+the request email. Availability, delivery and final price are confirmed by
+Allino outside the form.
+
+If a tag manager is installed, the form emits `dish_viewed`,
+`order_request_started` and `order_request_submitted` to its data layer.
+Record order confirmations separately in the fulfilment workflow.

@@ -1,11 +1,11 @@
 "use client";
-import {AnimatedText} from "@/components/fx";
+import OrderRequestForm from "@/components/order-request-form";
 
 import Link from "next/link";
 import {useParams} from "next/navigation";
-import {ArrowLeft,ChefHat,Clock3,EyeOff,MapPin,ShieldCheck,Star,Store,UtensilsCrossed} from "lucide-react";
+import {ArrowLeft,ChefHat,EyeOff,MapPin,ShieldCheck,Store,UtensilsCrossed} from "lucide-react";
 import PageShell from "@/components/page-shell";
-import {MotionButton,MotionCard,MotionGrid,MotionSection} from "@/components/motion/PageMotion";
+import {MotionCard,MotionSection} from "@/components/motion/PageMotion";
 import {Photo} from "@/components/fx";
 import {getDishBySlug} from "@/lib/dishes";
 
@@ -43,29 +43,24 @@ export default function DishDetailPage(){
                 <h2 className="text-3xl font-black text-allino-ink">{dish.dish}</h2>
                 <p className="mt-2 text-base font-bold text-slate-500">by {dish.maker}</p>
               </div>
-              <span className="flex w-fit items-center gap-1 rounded-full bg-green-50 px-3 py-2 text-sm font-black text-allino-green">
-                <Star size={15} fill="currentColor"/>{dish.rating}
-              </span>
             </div>
 
             <p className="mt-6 max-w-3xl leading-8 text-slate-600">{dish.description}</p>
 
             <div className="mt-7 flex flex-wrap gap-4 text-sm font-semibold text-slate-600">
               <span className="flex items-center gap-2"><MapPin size={16}/>{dish.location}</span>
-              <span className="flex items-center gap-2"><Clock3 size={16}/>{dish.time}</span>
               <span className="flex items-center gap-2"><UtensilsCrossed size={16}/>{dish.category}</span>
             </div>
 
             <div className="mt-8 flex flex-col gap-4 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div><p className="text-3xl font-black">₹{dish.price}</p><p className="text-xs text-slate-400">per order</p></div>
-              <Link href={"/menu?dish="+encodeURIComponent(dish.dish)+"&maker="+encodeURIComponent(dish.maker)}>
-                <MotionButton className="rounded-xl bg-allino-green px-7 py-4 font-black text-white">Order This Dish</MotionButton>
-              </Link>
+              <Link href="#request" className="rounded-xl bg-allino-green px-5 py-3 text-center font-bold text-white">Request This Dish</Link>
             </div>
           </div>
         </MotionCard>
 
         <div className="space-y-6">
+          <OrderRequestForm key={dish.slug} dish={dish}/>
           <MotionCard className="rounded-[2rem] border border-allino-green/10 bg-white p-7 shadow-card">
             <p className="text-xs font-black uppercase tracking-[.18em] text-allino-gold">Partner Profile</p>
             <div className="mt-5 flex items-center gap-4">
@@ -109,11 +104,5 @@ export default function DishDetailPage(){
       </div>
     </MotionSection>
 
-    <MotionSection className="px-5 pb-24">
-      <div className="mx-auto max-w-7xl rounded-[2rem] bg-[#0B3D2E] p-7 text-white md:p-9">
-        <AnimatedText as="h2" className="text-3xl font-black" text="Like this dish?"/>
-        <p className="mt-3 max-w-2xl text-white/65">Place the order through Allino. The partner's direct contact information remains private.</p>
-      </div>
-    </MotionSection>
   </PageShell>;
 }

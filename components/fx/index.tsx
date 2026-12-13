@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import {motion, MotionConfig, useReducedMotion, useScroll, useSpring, useTransform, type Variants} from "framer-motion";
 import {useRef, type ReactNode} from "react";
 
@@ -44,11 +45,11 @@ export function Card({children,className="",delay=0}:{children:ReactNode;classNa
 export function Photo({src,alt,className="",delay=0}:{src:string;alt:string;className?:string;delay?:number}){
   return <motion.div className={"relative overflow-hidden "+className}
     initial="hidden" whileInView="show" viewport={{once:true,amount:.2}}>
-    <motion.div className="h-full w-full" variants={{
+    <motion.div className="relative h-full w-full" variants={{
       hidden:{opacity:0,scale:1.25},
       show:{opacity:1,scale:1,transition:{duration:1.1,ease,delay}}
     }}>
-      <img src={src} alt={alt} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"/>
+      <Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"/>
     </motion.div>
   </motion.div>;
 }

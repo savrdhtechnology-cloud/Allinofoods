@@ -8,13 +8,11 @@ import {motion} from "framer-motion";
 import {
   ArrowRight,
   ChefHat,
-  Clock3,
   Filter,
   Leaf,
   MapPin,
   Search,
   SlidersHorizontal,
-  Star,
   Store,
   UtensilsCrossed,
 } from "lucide-react";
@@ -53,13 +51,12 @@ export default function DishesPage(){
 
     if(sort==="Price: Low to High") list=[...list].sort((a,b)=>a.price-b.price);
     if(sort==="Price: High to Low") list=[...list].sort((a,b)=>b.price-a.price);
-    if(sort==="Rating") list=[...list].sort((a,b)=>b.rating-a.rating);
     return list;
   },[query,location,foodType,category,sort]);
 
   return <PageShell image="/images/masala-dosa.jpg" eyebrow="Explore Local Food"
     title="Discover dishes from restaurants and home kitchens."
-    description="Search by location, kitchen name or dish. Filter by Veg, Non-Veg and category, then order directly from the partner you like."
+    description="Search by location, kitchen name or dish. Filter by Veg, Non-Veg and category, then request your dish through Allino."
   >
     <MotionSection className="px-5 pb-8 pt-10">
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-allino-green/10 bg-white p-5 shadow-card md:p-6">
@@ -94,7 +91,6 @@ export default function DishesPage(){
             <SlidersHorizontal size={18} className="text-allino-green"/>
             <select value={sort} onChange={e=>setSort(e.target.value)} className="w-full bg-transparent py-4 outline-none">
               <option>Recommended</option>
-              <option>Rating</option>
               <option>Price: Low to High</option>
               <option>Price: High to Low</option>
             </select>
@@ -119,7 +115,7 @@ export default function DishesPage(){
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[.16em] text-allino-gold">Available Dishes</p>
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-allino-gold">Listed Dishes</p>
             <h2 className="mt-1 text-3xl font-black">{filtered.length} dishes found</h2>
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-500">
@@ -145,14 +141,10 @@ export default function DishesPage(){
                       <Link href={"/dishes/"+item.slug} className="block"><h3 className="text-2xl font-black text-allino-ink hover:text-allino-green">{item.dish}</h3></Link>
                       <p className="mt-1 text-sm font-bold text-slate-500">by {item.maker}</p>
                     </div>
-                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-black text-allino-green">
-                      <Star size={13} fill="currentColor"/>{item.rating}
-                    </span>
                   </div>
 
                   <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold text-slate-500">
                     <span className="flex items-center gap-1.5"><MapPin size={14}/>{item.location}</span>
-                    <span className="flex items-center gap-1.5"><Clock3 size={14}/>{item.time}</span>
                     <span className="flex items-center gap-1.5"><UtensilsCrossed size={14}/>{item.category}</span>
                   </div>
 
@@ -162,10 +154,10 @@ export default function DishesPage(){
                       <p className="text-xs text-slate-400">per order</p>
                     </div>
                     <Link
-                      href={"/dishes/"+item.slug}
+                      href={"/dishes/"+item.slug+"#request"}
                       className="rounded-xl bg-allino-green px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:shadow-lg"
                     >
-                      View Details
+                      Request This Dish
                     </Link>
                   </div>
                 </div>
